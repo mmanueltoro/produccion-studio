@@ -2,8 +2,8 @@
 
 Reconstrucción 3D a escala real (metros) hecha en Blender 5.2 alojado por Higgsfield (3D Jutsu).
 
-- Proyecto 3D Jutsu: https://higgsfield.ai/3d-jutsu/dc8f3cfd-af80-4145-bd6c-048a6508cd23 (revisión 12)
-- Archivo editable: `blend/estadio_ucv_santa_rosa_rev12.blend` (rev 10: entorno esquemático; rev 9: sin entorno)
+- Proyecto 3D Jutsu: https://higgsfield.ai/3d-jutsu/dc8f3cfd-af80-4145-bd6c-048a6508cd23 (revisión 14)
+- Archivo editable: `blend/estadio_ucv_santa_rosa_rev14.blend` (rev 10: entorno esquemático; rev 9: sin entorno)
 - Renders: carpeta `renders/`
 
 ## Sistema de coordenadas
@@ -26,7 +26,7 @@ Según la foto satelital de Google Maps que envió Manuel, el eje home → jard�
 ## Tarifas publicadas (2001online, referencia)
 Campo Back E1 Ref 30 · Gradas Zona 3 Ref 45 · Campo Back E2 Ref 55 · Gradas Zona 2 Ref 68 · Campo Front E1/E2 Ref 160 · Gradas Palco Ref 242 · VIP Box Ref 400 · Box Premium Ref 535.
 
-## Entorno a 300 m a la redonda (revisión 12, según foto satelital)
+## Entorno a 300 m a la redonda (revisión 12–14, según foto satelital)
 Colección `06_ENTORNO` (`ENV_*`, `CAR_*`, `LBLENV_*`), suelo de 1400 m. Distribución tomada de la captura de Google Maps del Estadio Universitario; las medidas son aproximadas (sin levantamiento):
 - Estadio Olímpico (Metropolitanos FC) pegado al oeste: pista atlética, cancha 105 × 68, dos tribunas laterales de 14 filas, techo sobre la tribuna oeste, 4 torres de luz y pizarra norte.
 - Plaza Simón Bolívar entre los dos estadios (rotonda peatonal con pedestal y bancos).
@@ -34,6 +34,13 @@ Colección `06_ENTORNO` (`ENV_*`, `CAR_*`, `LBLENV_*`), suelo de 1400 m. Distrib
 - Metro Ciudad Universitaria (cúpula) al sureste; Campo de Sóftbol UBV al suroeste; edificio UBV y C.C. Los Chaguaramos más al suroeste; Av. Neverí al sureste.
 - Vía anular de acceso al Universitario (radio 108 m, lado oeste), calles secundarias, 4 estacionamientos con 170 autos, postes de alumbrado cada 45 m en la autopista y ~730 árboles.
 - Vista en planta de control: `renders/planta_entorno_real.png` (norte arriba).
+
+## Realismo (revisiones 13–14)
+- Cielo físico (Sky Texture, sol a 42°), sol cálido con sombras suaves, relleno azulado, gestión de color AgX con contraste medio-alto.
+- Materiales con variación procedural (asfalto, concreto, fachadas, plaza, pista, lona, carpas), vidrio espejado en edificios, autos con pintura metálica y barniz, acero metálico.
+- 730 árboles con copa redondeada y 4 tonos de verde, 52 palmeras chaguaramos (plaza, anillo vial, Olímpico y sóftbol), setos en la plaza y los estacionamientos.
+- Letrero "ESTADIO UNIVERSITARIO" letra por letra siguiendo la curva de la fachada detrás de home (`EST_letrero_*`).
+- Renders 1080p con este look: `renders/real_*.png`.
 
 ## Dron
 Objeto `DRN_dron` con hélices animadas. Vuelo de 300 frames a 24 fps (12,5 s): entra desde 300 m al sur a 125 m de altura, cruza los estacionamientos y las gradas, y termina frente a la tarima a 26 m.
