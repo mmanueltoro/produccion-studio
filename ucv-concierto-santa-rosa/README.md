@@ -45,6 +45,7 @@ Colección `06_ENTORNO` (`ENV_*`, `CAR_*`, `LBLENV_*`), suelo de 1400 m. Distrib
 ## Dron
 Objeto `DRN_dron` con hélices animadas. Vuelo de 300 frames a 24 fps (12,5 s): entra desde 300 m al sur a 125 m de altura, cruza los estacionamientos y las gradas, y termina frente a la tarima a 26 m.
 Cámaras: `CAM_dron` (punto de vista del dron) y `CAM_dron_chase` (sigue al dron).
+Video renderizado en Blender: `video/vuelo_dron_chase.mp4` (cámara que sigue al dron, 960×540, 24 fps, 300 frames, revisión 14 con el entorno real y el pase de realismo; EEVEE rápido sin sombras, etiquetas de medidas ocultas). Se renderizó en 8 tramos por el límite de 5 min por operación y se unió con ffmpeg.
 Cámaras aéreas de contexto: `CAM_aerea_300` (sur, 330 m de altura) y `CAM_aerea_300_NE` (noreste, 300 m). Otras: `CAM_aerea`, `CAM_FOH`, `CAM_palco`, `CAM_zona3_LF`, `CAM_tarima`.
 
 ## Pendiente de confirmar con Manuel
