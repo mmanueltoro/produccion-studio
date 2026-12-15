@@ -2,13 +2,13 @@
 
 Reconstrucción 3D a escala real (metros) hecha en Blender 5.2 alojado por Higgsfield (3D Jutsu).
 
-- Proyecto 3D Jutsu: https://higgsfield.ai/3d-jutsu/dc8f3cfd-af80-4145-bd6c-048a6508cd23 (revisión 10)
-- Archivo editable: `blend/estadio_ucv_santa_rosa_rev10.blend` (rev 9 sin entorno: `blend/estadio_ucv_santa_rosa_rev9.blend`)
+- Proyecto 3D Jutsu: https://higgsfield.ai/3d-jutsu/dc8f3cfd-af80-4145-bd6c-048a6508cd23 (revisión 12)
+- Archivo editable: `blend/estadio_ucv_santa_rosa_rev12.blend` (rev 10: entorno esquemático; rev 9: sin entorno)
 - Renders: carpeta `renders/`
 
 ## Sistema de coordenadas
 Origen en home plate. +Y hacia el jardín central, +X hacia el jardín derecho (1B). Campo: líneas LF/RF 105,8 m, CF 117,3 m.
-Se asume +Y ≈ norte (orientación no verificada contra plano).
+Según la foto satelital de Google Maps que envió Manuel, el eje home → jardín central (+Y) apunta unos 40° al este del norte: home queda al suroeste y el jardín central hacia el noreste. El entorno se modeló en coordenadas de mapa (este, norte) y se giró 40° para encajar con el estadio. La flecha `ENV_flecha_norte` y el rótulo `LBLENV_norte` marcan el norte real en la escena.
 
 ## Montaje modelado (supuestos, sin planos oficiales)
 | Elemento | Posición |
@@ -26,15 +26,14 @@ Se asume +Y ≈ norte (orientación no verificada contra plano).
 ## Tarifas publicadas (2001online, referencia)
 Campo Back E1 Ref 30 · Gradas Zona 3 Ref 45 · Campo Back E2 Ref 55 · Gradas Zona 2 Ref 68 · Campo Front E1/E2 Ref 160 · Gradas Palco Ref 242 · VIP Box Ref 400 · Box Premium Ref 535.
 
-## Entorno a 300 m a la redonda (revisión 10, esquemático)
-Colección `ENV_*`, suelo de 1100 m. Ubicaciones aproximadas tomadas de mapas públicos, no de un levantamiento:
-- Estadio Olímpico: centro (−150, 235), elipse, 16 filas, techo oeste, 4 torres de luz.
-- Autopista Francisco Fajardo: dos calzadas en y = 181 y y = 199 (14 m c/u) con separador.
-- Jardín Botánico: franja verde y 210–520 con laguna, senderos, 3 invernaderos y ~420 árboles.
-- Vías: Av. Sur (y = −110), Av. Este (x = 190), Av. Oeste (x = −310), calles secundarias y vía de acceso.
-- Estacionamientos: oeste (−300…−140, −100…60), este (128…180, −100…140), sur (30…120, −130…−60), norte (−120…−40, 130…160), NE (200…275, 100…165). 1 471 vehículos, ~110 circulando.
-- Edificios: bloques sur de 3–8 pisos, torres este de 7–20 pisos, bloques NE, facultades oeste, edificio NO.
-- Complejo deportivo SO (pista, piscina, gimnasio), postes de alumbrado, 670 árboles.
+## Entorno a 300 m a la redonda (revisión 12, según foto satelital)
+Colección `06_ENTORNO` (`ENV_*`, `CAR_*`, `LBLENV_*`), suelo de 1400 m. Distribución tomada de la captura de Google Maps del Estadio Universitario; las medidas son aproximadas (sin levantamiento):
+- Estadio Olímpico (Metropolitanos FC) pegado al oeste: pista atlética, cancha 105 × 68, dos tribunas laterales de 14 filas, techo sobre la tribuna oeste, 4 torres de luz y pizarra norte.
+- Plaza Simón Bolívar entre los dos estadios (rotonda peatonal con pedestal y bancos).
+- Autopista Francisco Fajardo: calzada de 34 m con 4 carriles y mediana que pasa por el sur del estadio y gira hacia el norte por el este; tres rampas (suroeste, norte y noreste) y 52 autos circulando (300 frames).
+- Metro Ciudad Universitaria (cúpula) al sureste; Campo de Sóftbol UBV al suroeste; edificio UBV y C.C. Los Chaguaramos más al suroeste; Av. Neverí al sureste.
+- Vía anular de acceso al Universitario (radio 108 m, lado oeste), calles secundarias, 4 estacionamientos con 170 autos, postes de alumbrado cada 45 m en la autopista y ~730 árboles.
+- Vista en planta de control: `renders/planta_entorno_real.png` (norte arriba).
 
 ## Dron
 Objeto `DRN_dron` con hélices animadas. Vuelo de 300 frames a 24 fps (12,5 s): entra desde 300 m al sur a 125 m de altura, cruza los estacionamientos y las gradas, y termina frente a la tarima a 26 m.
@@ -42,4 +41,4 @@ Cámaras: `CAM_dron` (punto de vista del dron) y `CAM_dron_chase` (sigue al dron
 Cámaras aéreas de contexto: `CAM_aerea_300` (sur, 330 m de altura) y `CAM_aerea_300_NE` (noreste, 300 m). Otras: `CAM_aerea`, `CAM_FOH`, `CAM_palco`, `CAM_zona3_LF`, `CAM_tarima`.
 
 ## Pendiente de confirmar con Manuel
-Posición real de la tarima, tarifas oficiales por zona, orientación norte del estadio, número de filas de cada tribuna y geometría real del entorno (Olímpico, autopista, edificios).
+Posición real de la tarima, tarifas oficiales por zona, número de filas de cada tribuna y dimensiones exactas del entorno (la distribución sigue la foto satelital, pero las medidas son estimadas).
