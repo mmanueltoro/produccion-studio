@@ -18,3 +18,21 @@ Base: las vistas y el plano héroe ya renderizados en Blender (escena revisión 
 4. **Máximo** · 8 vistas a 2k (20) + 7 videos a 720p, uno por zona (245) · **265 créditos**.
 
 Los textos, precios, música y cortes se mantienen en el compositor (`motor/`): solo se cambian los fondos por las tomas de IA. El costo del compositor sigue en $0.
+
+## Versión cinematográfica 1080p (pedido de Manuel, 16 dic 2026)
+Modelo propuesto: **Cinema Studio 4.0** de Higgsfield (cámara, lente, género y color de cine), 9:16, 1080p, con cada render de Blender como primer cuadro. Alternativa con el mismo precio: Seedance 2.5 a 1080p.
+
+| Pieza | Créditos |
+|---|---|
+| Toma de 5 s a 1080p (Cinema Studio 4.0 o Seedance 2.5) | 80 |
+| Toma de 4 s a 1080p (Cinema Studio 4.0) | 64 |
+| Cuadro clave fotorrealista 2k 9:16 (gpt_image_2_6) | 1,75 |
+| Borrador opcional de Seedance 480p para aprobar el movimiento | 15 |
+
+| Paquete | Tomas a 1080p | Créditos aprox. |
+|---|---|---|
+| A · Solo el gancho | Transformación día → concierto, 5 s | 82 |
+| B · Mínimo | Transformación 5 s + público 4 s + gran noticia 4 s | 213 |
+| C · Completo | B + las 7 zonas a 4 s cada una (10 tomas) | 674 |
+
+Cinema Studio Video v2 en modo pro cuesta 10 créditos por 5 s, pero su ficha no dice la resolución de salida; no se propone para 1080p hasta comprobarlo.
