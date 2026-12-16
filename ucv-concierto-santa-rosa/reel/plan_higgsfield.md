@@ -36,3 +36,12 @@ Modelo propuesto: **Cinema Studio 4.0** de Higgsfield (cámara, lente, género y
 | C · Completo | B + las 7 zonas a 4 s cada una (10 tomas) | 674 |
 
 Cinema Studio Video v2 en modo pro cuesta 10 créditos por 5 s, pero su ficha no dice la resolución de salida; no se propone para 1080p hasta comprobarlo.
+
+## Alternativa en MuAPI (consultado 16 dic 2026)
+Saldo MuAPI: $16,78. Seedance 2.5 imagen a video 1080p: $0,85 por segundo (muapi.ai, página de precios de Seedance 2.5). Cinema Studio 4.0 no está en MuAPI.
+
+| Paquete | Segundos a 1080p | Costo en MuAPI |
+|---|---|---|
+| A · Solo el gancho | 5 | $4,25 |
+| B · Mínimo | 13 | $11,05 |
+| C · Completo | 41 | $34,85 |
