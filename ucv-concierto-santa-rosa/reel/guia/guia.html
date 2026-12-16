@@ -1,0 +1,276 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Guía · Reel Gilberto Santa Rosa · Estadio Universitario</title>
+<style>
+@font-face{font-family:IT;src:url(../motor/fonts/inter-tight-latin-800-italic.woff2);font-weight:800;font-style:italic}
+@font-face{font-family:IT;src:url(../motor/fonts/inter-tight-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:IN;src:url(../motor/fonts/inter-latin-400-normal.woff2);font-weight:400}
+@font-face{font-family:IN;src:url(../motor/fonts/inter-latin-600-normal.woff2);font-weight:600}
+@font-face{font-family:IN;src:url(../motor/fonts/inter-latin-700-normal.woff2);font-weight:700}
+@page{size:A4;margin:16mm 15mm 16mm 15mm}
+body{font-family:IN,sans-serif;font-size:10.5pt;line-height:1.45;color:#1a1a1a;margin:0}
+h1,h2,h3{font-family:IT,sans-serif}
+h2{font-weight:800;font-style:italic;font-size:19pt;margin:0 0 8px;padding-top:2px;border-bottom:3px solid #F2C200;text-transform:uppercase;letter-spacing:-.01em}
+h3{font-weight:700;font-size:12.5pt;margin:16px 0 6px}
+section{page-break-before:always}
+.cover{height:262mm;background:#050505;color:#fff;margin:-16mm -15mm 0;padding:40mm 18mm 0;box-sizing:border-box;position:relative}
+.cover h1{font-weight:800;font-style:italic;font-size:42pt;line-height:.95;text-transform:uppercase;margin:0 0 16px}
+.cover .y{color:#F2C200}.cover p{font-size:13pt;color:#ddd;max-width:150mm}
+.cover .meta{position:absolute;left:18mm;bottom:22mm;font-size:10pt;color:#aaa}
+code,pre{font-family:Menlo,Consolas,monospace;font-size:8.8pt}
+pre{background:#111;color:#f3f3f3;padding:9px 11px;border-radius:5px;white-space:pre-wrap;word-break:break-all;margin:6px 0 10px;border-left:4px solid #F2C200}
+code{background:#f1efe6;padding:1px 4px;border-radius:3px}
+table{border-collapse:collapse;width:100%;margin:6px 0 12px;font-size:9.6pt}
+th{background:#111;color:#fff;text-align:left;padding:5px 7px;font-weight:600}
+td{border-bottom:1px solid #ddd;padding:4px 7px;vertical-align:top}
+tr:nth-child(even) td{background:#faf8f0}
+.box{background:#fff8d6;border-left:4px solid #F2C200;padding:8px 11px;margin:8px 0}
+.warn{background:#fdecea;border-left:4px solid #d0342c;padding:8px 11px;margin:8px 0}
+ol li,ul li{margin-bottom:4px}
+img{max-width:100%;border-radius:4px}
+.cap{font-size:9pt;color:#555;margin:3px 0 10px}
+.steps{display:flex;gap:6px;margin:10px 0}
+.steps div{flex:1;background:#111;color:#fff;padding:8px;border-radius:5px;font-size:9pt}
+.steps b{color:#F2C200;display:block;font-family:IT;font-size:11pt}
+.k{display:inline-block;border:1px solid #999;border-bottom-width:2px;border-radius:3px;padding:0 4px;font-size:8.8pt;background:#fff}
+</style></head><body>
+
+<div class="cover">
+  <h1>Guía para terminar<br>el reel <span class="y">en tu Mac</span></h1>
+  <p>Gilberto Santa Rosa · La Media Vuelta World Tour · Estadio Universitario de Caracas · sábado 18 de septiembre de 2027</p>
+  <p style="margin-top:22px">Qué tienes hoy, cómo bajar el proyecto, cómo ver cada detalle de la escena en Blender, cómo sacar las tomas de cine en 1080p y qué le pides a Claude en VS Code para que haga el resto.</p>
+  <div class="meta">Versión del 16 de diciembre de 2026 · Escena revisión 28 · Rama de trabajo: claude/dreamy-brahmagupta-jctc6y</div>
+</div>
+
+<section>
+<h2>1 · Dónde estamos</h2>
+<ul>
+<li><b>Escena 3D a escala real</b> del Universitario con tarima, consola de sonido, zonas, público, torres de luz y 300 m de entorno. Archivo: <code>blend/estadio_ucv_santa_rosa_rev28.blend</code>.</li>
+<li><b>Reel v1 terminado</b>: 56,8 s, vertical 1080×1920, 30 fps, mismos tramos que el reel de referencia. Archivo ligero: <code>reel/reel_tarifas_santa_rosa_ligero.mp4</code>.</li>
+<li><b>Montaje editable</b> en <code>reel/motor/</code>: textos, precios, mapa, haces, luces de celulares, confeti, música y ambiente de público. Costo: $0.</li>
+<li><b>Tomas de cine nuevas</b> (este paquete): la transformación, el público y la gran noticia salen de Blender en 1080p nativo con cámara en movimiento, profundidad de campo y haces que barren.</li>
+</ul>
+<img src="img/reel_v1.jpg"><div class="cap">Reel v1, un cuadro por segundo. De izquierda a derecha y de arriba abajo: gancho, público, mapa, 7 zonas, comparación, consejo, gran noticia, cierre.</div>
+
+<h3>El plan en la Mac</h3>
+<div class="steps">
+<div><b>1</b>Instalar programas (una vez)</div>
+<div><b>2</b>Bajar el proyecto de GitHub</div>
+<div><b>3</b>Revisar la escena y las tomas en Blender</div>
+<div><b>4</b>Renderizar las 3 tomas en 1080p</div>
+<div><b>5</b>Armar el reel con un comando</div>
+</div>
+<p>Todo esto es gratis. La pasada con IA (MuAPI o Higgsfield) es opcional y está al final.</p>
+</section>
+
+<section>
+<h2>2 · Preparar la Mac (una sola vez)</h2>
+<table>
+<tr><th>Programa</th><th>Para qué</th><th>Cómo se instala</th></tr>
+<tr><td>Blender 5.2 o más nuevo</td><td>Abrir la escena y renderizar las tomas</td><td>blender.org/download, versión macOS Apple Silicon. Arrastrar a Aplicaciones.</td></tr>
+<tr><td>Homebrew</td><td>Instalar lo demás desde la Terminal</td><td>Comando de abajo</td></tr>
+<tr><td>git, Node.js, ffmpeg</td><td>Bajar el proyecto, montar y codificar el video</td><td><code>brew install git node ffmpeg</code></td></tr>
+<tr><td>VS Code + extensión Claude Code</td><td>Que Claude haga los pasos por ti</td><td><code>brew install --cask visual-studio-code</code>, luego Extensiones → buscar “Claude Code”</td></tr>
+</table>
+<p>Abre la app <b>Terminal</b> y pega, uno por uno:</p>
+<pre>/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"</pre>
+<pre>brew install git node ffmpeg</pre>
+<pre>brew install --cask visual-studio-code</pre>
+<div class="box">El archivo de la escena se guardó con Blender 5.2. Con una versión anterior puede no abrir o perder materiales.</div>
+
+<h2 style="margin-top:22px">3 · Bajar el proyecto</h2>
+<pre>cd ~/Documents
+git clone https://github.com/mmanueltoro/produccion-studio.git
+cd produccion-studio
+git checkout claude/dreamy-brahmagupta-jctc6y
+code .</pre>
+<p>El repositorio es privado: la primera vez, git o VS Code te piden iniciar sesión en GitHub. El último comando abre la carpeta en VS Code.</p>
+<h3>Qué hay en la carpeta <code>ucv-concierto-santa-rosa/</code></h3>
+<table>
+<tr><th>Ruta</th><th>Contenido</th></tr>
+<tr><td><code>CLAUDE.md</code></td><td>Instrucciones que Claude en VS Code lee solo al empezar</td></tr>
+<tr><td><code>blend/estadio_ucv_santa_rosa_rev28.blend</code></td><td>La escena actual (las rev 9, 10 y 14 son versiones viejas)</td></tr>
+<tr><td><code>reel/motor/blender/cine_local.py</code></td><td>Script de las 3 tomas de cine</td></tr>
+<tr><td><code>reel/motor/index.html</code></td><td>Montaje del reel (textos, precios, efectos)</td></tr>
+<tr><td><code>reel/motor/preparar_clips.sh</code> · <code>hacer_reel.sh</code></td><td>Pasan las tomas al montaje y sacan el MP4</td></tr>
+<tr><td><code>reel/motor/MOTION.md</code></td><td>Tabla de tomas, paleta, tipografía, sonido</td></tr>
+<tr><td><code>reel/guion_tarifas_zonas.md</code></td><td>Guion y locución con números en letras</td></tr>
+<tr><td><code>reel/renders/</code></td><td>Las 7 vistas nocturnas por zona</td></tr>
+</table>
+</section>
+
+<section>
+<h2>4 · Ver cada detalle de la escena en Blender</h2>
+<ol>
+<li>Abre Blender → <b>File → Open</b> → <code>ucv-concierto-santa-rosa/blend/estadio_ucv_santa_rosa_rev28.blend</code>.</li>
+<li>Si usas trackpad: <b>Edit → Preferences → Input</b> → activa <b>Emulate 3 Button Mouse</b> y <b>Emulate Numpad</b>.</li>
+<li>Para ver luces y materiales reales: pasa el cursor por la vista 3D, pulsa <span class="k">Z</span> y elige <b>Rendered</b>.</li>
+</ol>
+<table>
+<tr><th>Acción</th><th>Trackpad de Mac</th><th>Ratón</th></tr>
+<tr><td>Girar alrededor</td><td>Dos dedos</td><td>Botón de la rueda</td></tr>
+<tr><td>Desplazar</td><td><span class="k">Shift</span> + dos dedos</td><td><span class="k">Shift</span> + rueda presionada</td></tr>
+<tr><td>Acercar</td><td>Pellizco</td><td>Girar la rueda</td></tr>
+<tr><td>Mirar por la cámara activa</td><td colspan="2"><span class="k">0</span> del teclado numérico (o <b>View → Cameras → Active Camera</b>)</td></tr>
+<tr><td>Hacer activa otra cámara</td><td colspan="2">Selecciónala en el Outliner y pulsa <span class="k">Ctrl</span> + <span class="k">0</span></td></tr>
+<tr><td>Centrar un objeto</td><td colspan="2">Selecciónalo y pulsa <span class="k">.</span> del teclado numérico</td></tr>
+</table>
+
+<h3>Coordenadas de la escena</h3>
+<p>Origen en el home plate. <b>+Y</b> va hacia el jardín central (donde está la tarima), <b>+X</b> hacia el jardín derecho. Todo en metros.</p>
+<table>
+<tr><th>Elemento</th><th>Dónde está</th></tr>
+<tr><td>Tarima (STG_tarima)</td><td>x −12 a 12 · y 92 a 108 · piso a 2 m · techo de truss a 16,5 m</td></tr>
+<tr><td>Pantalla LED de fondo</td><td>y ≈ 107 · de 2,1 a 11,1 m de alto</td></tr>
+<tr><td>Pantallas laterales (IMAG)</td><td>x ±17,5 a ±25,5 · y 96</td></tr>
+<tr><td>Consola de sonido (FOH)</td><td>x ±12 · y 45 a 54 · hasta 5,7 m de alto</td></tr>
+<tr><td>Box Premium · VIP Box</td><td>y 76 a 88,5 · y 62 a 75</td></tr>
+<tr><td>Campo Front · Campo Back</td><td>y 36 a 61 · y 3 a 35</td></tr>
+<tr><td>Palco · Zona 2 · Zona 3</td><td>Detrás del home · gradas laterales bajas · gradas altas</td></tr>
+<tr><td>Torres de luz</td><td>(±88, 11) · (±32, −47) · (±58, 109) · 41 m de alto</td></tr>
+</table>
+<h3>Prefijos de los objetos en el Outliner</h3>
+<p><code>STG_</code> tarima y montaje · <code>FOH_</code> consola · <code>MESA_</code> mesas VIP · <code>PUB_</code> público · <code>ZON_</code> zonas de color · <code>LBL_</code> etiquetas · <code>EST_</code> estadio · <code>ENV_</code> entorno de 300 m · <code>DRN_</code> dron · <code>CAM_</code> cámaras.</p>
+</section>
+
+<section>
+<h2>4 · Las cámaras de cada zona</h2>
+<p>Están en la colección <b>CAM_reel</b>, con lente de 24 mm, mirando a la tarima en (0, 98, 7).</p>
+<table>
+<tr><th>Cámara</th><th>Posición (x, y, z)</th><th>Precio ref.</th><th>A la tarima</th><th>Artista se ve de</th></tr>
+<tr><td>CAM_pov_box_premium</td><td>0, 82, 1,75 *</td><td>$535</td><td>≈10 m</td><td>≈10,5 cm</td></tr>
+<tr><td>CAM_pov_vip</td><td>0, 68, 1,75</td><td>$400</td><td>≈24 m</td><td>≈4,3 cm</td></tr>
+<tr><td>CAM_pov_palco</td><td>0, −20, 7</td><td>$242</td><td>≈105 m</td><td>≈1,0 cm</td></tr>
+<tr><td>CAM_pov_campo_front</td><td>−24, 40, 1,75 *</td><td>$160</td><td>≈44 m</td><td>≈2,3 cm</td></tr>
+<tr><td>CAM_pov_zona2</td><td>−70, 30, 9,77</td><td>$68</td><td>≈87 m</td><td>≈1,2 cm</td></tr>
+<tr><td>CAM_pov_zona3</td><td>−80, 20, 16</td><td>$45</td><td>≈75 m</td><td>≈1,4 cm</td></tr>
+<tr><td>CAM_pov_campo_back</td><td>−14, 20, 1,75</td><td>$30 (E1) · $55 (E2)</td><td>≈76 m</td><td>≈1,3 cm</td></tr>
+</table>
+<p class="cap">* Las vistas finales del reel de Box Premium y Campo Front se sacaron desde (−7, 80, 1,75) y (−8, 44, 1,75) para que no las tapara la pantalla ni la consola. “Artista se ve de” es la altura aparente de una persona de 1,70 m con el brazo estirado. Precios de referencia en dólares de 2001online.</p>
+<img src="img/zonas.jpg"><div class="cap">Las 7 vistas nocturnas que usa el reel v1.</div>
+</section>
+
+<section>
+<h2>5 · Las tomas de cine en Blender</h2>
+<table>
+<tr><th>Toma</th><th>Qué pasa</th><th>Dónde va en el reel</th><th>Cuadros</th></tr>
+<tr><td><b>hero</b></td><td>El estadio de día y vacío se vuelve concierto de noche: sube el montaje, se llena el campo, se encienden torres, haces y pantallas, y la cámara baja del aire al público.</td><td>0 a 4,4 s</td><td>106 a 24 fps</td></tr>
+<tr><td><b>crowd</b></td><td>Dentro del público de Campo Back, a la altura de un celular en alto, avanzando hacia la tarima con cámara en mano y haces que barren.</td><td>4,4 a 8,6 s</td><td>101 a 24 fps</td></tr>
+<tr><td><b>noticia</b></td><td>Grúa que sube desde Campo Front y descubre todo el campo lleno, con estrobos en la pantalla.</td><td>47,3 a 51,5 s</td><td>101 a 24 fps</td></tr>
+</table>
+<img src="img/tomas_cine.jpg"><div class="cap">Cuadros de prueba de hero, crowd y noticia sacados en la nube con la configuración de este paquete.</div>
+
+<h3>Paso A · Mirar una toma antes de renderizar</h3>
+<p>En la Terminal, dentro de la carpeta del script:</p>
+<pre>cd ~/Documents/produccion-studio/ucv-concierto-santa-rosa/reel/motor/blender
+BL=/Applications/Blender.app/Contents/MacOS/Blender
+$BL ../../../blend/estadio_ucv_santa_rosa_rev28.blend -P cine_local.py -- --shot crowd --ver</pre>
+<p>Se abre Blender con la toma armada. Pulsa <span class="k">0</span> para mirar por la cámara de cine, <span class="k">Z</span> → <b>Rendered</b> para ver luces y niebla, y la <b>barra espaciadora</b> para reproducirla. Cambia <code>crowd</code> por <code>hero</code> o <code>noticia</code> para las otras.</p>
+<div class="warn">No guardes el .blend después de esto. El script crea luces, niebla y una cámara temporales. Si lo guardas por error, vuelve a bajar el archivo con <code>git checkout -- ucv-concierto-santa-rosa/blend/</code>.</div>
+</section>
+
+<section>
+<h2>5 · Renderizar las tomas</h2>
+<h3>Paso B · Un cuadro de prueba por toma</h3>
+<pre>$BL -b ../../../blend/estadio_ucv_santa_rosa_rev28.blend -P cine_local.py -- --shot hero --desde 60 --hasta 60
+$BL -b ../../../blend/estadio_ucv_santa_rosa_rev28.blend -P cine_local.py -- --shot crowd --desde 50 --hasta 50
+$BL -b ../../../blend/estadio_ucv_santa_rosa_rev28.blend -P cine_local.py -- --shot noticia --desde 50 --hasta 50</pre>
+<p>Las imágenes quedan en <code>reel/motor/render_cine/&lt;toma&gt;/</code>. La Terminal dice cuántos segundos tardó cada cuadro. Multiplica por el número de cuadros de la toma para saber cuánto tardará completa.</p>
+<div class="box">En la nube, con 2 procesadores y sin tarjeta gráfica, un cuadro tardó unos 14 s en borrador y unos 60 s con la niebla fina. La M5 Pro renderiza con su GPU y debería ir mucho más rápido, pero mídelo con este paso antes de lanzar todo.</div>
+
+<h3>Paso C · Las tomas completas</h3>
+<pre>$BL -b ../../../blend/estadio_ucv_santa_rosa_rev28.blend -P cine_local.py -- --shot hero
+$BL -b ../../../blend/estadio_ucv_santa_rosa_rev28.blend -P cine_local.py -- --shot crowd
+$BL -b ../../../blend/estadio_ucv_santa_rosa_rev28.blend -P cine_local.py -- --shot noticia</pre>
+<p>Si se corta, vuelve a lanzar el mismo comando: salta los cuadros que ya existen. Para revisar rápido usa <code>--calidad borrador</code>; para la entrega, sin esa opción.</p>
+
+<h3>Ajustes rápidos dentro de <code>cine_local.py</code></h3>
+<table>
+<tr><th>Quiero cambiar</th><th>Dónde</th></tr>
+<tr><td>Recorrido de la cámara</td><td>Función <code>setframe</code>: los dos puntos de <code>loc = Vector(...).lerp(Vector(...))</code> son inicio y final; <code>aim</code> es hacia dónde mira</td></tr>
+<tr><td>Más o menos niebla</td><td><code>fogd</code> (0,0018 en público y noticia)</td></tr>
+<tr><td>Haces más fuertes</td><td>El 320000 de los <code>CINE_haz</code></td></tr>
+<tr><td>Brillo de la pantalla LED</td><td><code>led</code> en cada toma</td></tr>
+<tr><td>Color de la pantalla</td><td><code>emis('STG_fondo_LED', (1.0,0.2,0.6,1))</code> en rojo, verde, azul</td></tr>
+<tr><td>Calidad</td><td><code>taa_render_samples</code> y <code>volumetric_tile_size</code> en la sección de render</td></tr>
+</table>
+</section>
+
+<section>
+<h2>6 · Armar el reel</h2>
+<pre>cd ~/Documents/produccion-studio/ucv-concierto-santa-rosa/reel/motor
+./preparar_clips.sh
+./hacer_reel.sh</pre>
+<ul>
+<li><b>preparar_clips.sh</b> toma los PNG de Blender a 24 fps, los lleva a 30 fps con interpolación de movimiento y los pone en el montaje. Si una toma no está renderizada, deja la versión anterior.</li>
+<li><b>hacer_reel.sh</b> instala el navegador del montaje la primera vez, dibuja los 1.704 cuadros y codifica el video con la música.</li>
+<li>Resultado: <code>reel/reel_tarifas_santa_rosa.mp4</code>, 1080×1920, 30 fps, 56,8 s.</li>
+</ul>
+<h3>Ver cuadros sueltos del montaje sin hacer el video</h3>
+<pre>node render.js /tmp/prueba 0 0 "1.5,6.0,15.0,40.8,49.0"</pre>
+<p>Deja una imagen por cada segundo indicado en <code>/tmp/prueba</code>. Hacen falta al menos dos segundos en la lista.</p>
+<img src="img/transformacion.jpg"><div class="cap">La transformación del gancho: del estadio de día al concierto de noche.</div>
+</section>
+
+<section>
+<h2>7 · Lo que le pides a Claude en VS Code</h2>
+<p>Abre la carpeta <code>produccion-studio</code> en VS Code y el panel de <b>Claude Code</b>. Claude lee solo el archivo <code>ucv-concierto-santa-rosa/CLAUDE.md</code>, que explica el proyecto, los archivos, los comandos y las reglas (no inventar precios, pedirte permiso antes de gastar créditos). Pega estos pedidos uno a la vez:</p>
+<h3>1 · Preparar</h3>
+<pre>Lee ucv-concierto-santa-rosa/CLAUDE.md y reel/motor/MOTION.md. Revisa si tengo Blender 5.2 o más nuevo, git, node y ffmpeg. Instala con Homebrew lo que falte y dime qué encontraste.</pre>
+<h3>2 · Probar</h3>
+<pre>Renderiza un cuadro de prueba de cada toma con cine_local.py (hero 60, crowd 50, noticia 50). Dime cuánto tardó cada uno, cuánto tardaría cada toma completa y muéstrame las tres imágenes.</pre>
+<h3>3 · Hacer todo</h3>
+<pre>Renderiza las tres tomas completas, corre preparar_clips.sh y hacer_reel.sh. Verifica que el video dure 56,8 s, sea 1080x1920 a 30 fps y que el audio no sature. Muéstrame una hoja con un cuadro por segundo.</pre>
+<h3>4 · Cambios</h3>
+<pre>Cambia el texto de "la gran noticia" por: [tu texto]. Pon mi logo desde [ruta del archivo] en el cierre sin modificarlo. Vuelve a sacar el reel.</pre>
+<h3>5 · Guardar en GitHub</h3>
+<pre>Haz commit de los cambios (sin los cuadros renderizados) y push a la rama claude/dreamy-brahmagupta-jctc6y.</pre>
+<div class="box">Si Claude pide permiso para correr un comando en la Terminal, léelo y acepta. Los renders largos pueden tardar; Claude te avisa al terminar.</div>
+</section>
+
+<section>
+<h2>8 · Datos del reel</h2>
+<table>
+<tr><th>Zona</th><th>Precio ref.</th><th>A la tarima</th><th>Rango</th><th>Artista se ve de</th></tr>
+<tr><td>Box Premium</td><td>$535</td><td>≈10 m</td><td>4–26 m</td><td>≈10,5 cm</td></tr>
+<tr><td>VIP Box</td><td>$400</td><td>≈24 m</td><td>17–40 m</td><td>≈4,3 cm</td></tr>
+<tr><td>Palco</td><td>$242</td><td>≈105 m</td><td>85–131 m</td><td>≈1,0 cm</td></tr>
+<tr><td>Campo Front</td><td>$160</td><td>≈44 m</td><td>31–69 m</td><td>≈2,3 cm</td></tr>
+<tr><td>Zona 2</td><td>$68</td><td>≈87 m</td><td>32–171 m</td><td>≈1,2 cm</td></tr>
+<tr><td>Zona 3</td><td>$45</td><td>≈75 m</td><td>47–148 m</td><td>≈1,4 cm</td></tr>
+<tr><td>Campo Back</td><td>$30 (E1) · $55 (E2)</td><td>≈76 m</td><td>57–98 m</td><td>≈1,3 cm</td></tr>
+</table>
+<p><b>Comparación del reel:</b> Campo Back E1 frente a Palco: ≈29 m más cerca y $212 menos. Campo Back sale como “La ganadora”.</p>
+<p><b>Fecha:</b> sábado 18 de septiembre de 2027 · Cusica · gira La Media Vuelta.</p>
+<h3>Lo que falta que me des</h3>
+<ul>
+<li>El texto real de <b>“la gran noticia”</b> (hoy dice “texto por confirmar”).</li>
+<li>El <b>logo</b> y el nombre de la marca que firma el reel (hoy dice “tu logo aquí”).</li>
+<li>Qué significan <b>E1 y E2</b> en Campo Back (parecen etapas de venta).</li>
+<li>Si quieres <b>locución</b>: el guion con los números en letras está en <code>reel/guion_tarifas_zonas.md</code>.</li>
+</ul>
+
+<h2 style="margin-top:20px">9 · Opcional · pasada con IA</h2>
+<p>Partiendo de los mismos cuadros de Blender, la IA puede dar aspecto fotográfico al público y al estadio. Se usa el render como primer cuadro, así se respetan tarima, zonas y distancias.</p>
+<table>
+<tr><th>Servicio</th><th>Modelo</th><th>Precio</th><th>Tu saldo hoy</th></tr>
+<tr><td>MuAPI</td><td>Seedance 2.5 imagen a video, 1080p</td><td>$0,85 por segundo</td><td>$16,78</td></tr>
+<tr><td>Higgsfield</td><td>Cinema Studio 4.0 o Seedance 2.5, 1080p</td><td>80 créditos por toma de 5 s</td><td>1,69 créditos</td></tr>
+</table>
+<p>Las tres tomas de este paquete (13 s) cuestan unos $11 en MuAPI y caben en tu saldo. Claude debe pedirte el sí antes de gastar.</p>
+</section>
+
+<section>
+<h2>10 · Si algo falla</h2>
+<table>
+<tr><th>Síntoma</th><th>Qué hacer</th></tr>
+<tr><td>Blender no abre el archivo o salen objetos sin material</td><td>Instala Blender 5.2 o más nuevo</td></tr>
+<tr><td><code>command not found: brew</code></td><td>Cierra y abre la Terminal después de instalar Homebrew, o sigue las dos líneas que Homebrew muestra al terminar</td></tr>
+<tr><td><code>permission denied</code> al correr un .sh</td><td><code>chmod +x preparar_clips.sh hacer_reel.sh</code></td></tr>
+<tr><td>El montaje dice que no encuentra Chromium</td><td><code>npx playwright install chromium</code> dentro de <code>reel/motor</code></td></tr>
+<tr><td>Toma aérea completamente negra</td><td>No pongas niebla en el “World” de Blender; en esta escena deja negro el aéreo. Usa la caja <code>CINE_niebla</code></td></tr>
+<tr><td>Guardé el .blend por error después del script</td><td><code>git checkout -- ucv-concierto-santa-rosa/blend/</code></td></tr>
+<tr><td>macOS pide permiso para que la Terminal acceda a Documentos</td><td>Acepta en el aviso o en Ajustes → Privacidad y seguridad</td></tr>
+</table>
+<h3>Proyecto en la nube</h3>
+<p>La misma escena sigue en Higgsfield 3D Jutsu: higgsfield.ai/3d-jutsu/dc8f3cfd-af80-4145-bd6c-048a6508cd23 (revisión 28). El .blend de esta guía es esa misma revisión.</p>
+</section>
+</body></html>
