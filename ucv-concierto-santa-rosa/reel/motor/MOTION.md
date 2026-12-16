@@ -47,4 +47,4 @@ Nota técnica: en esta escena el volumen de mundo (Principled Volume en el World
 Pista original sintetizada (numpy/scipy): salsa a 96 BPM en Do menor, clave 2-3, congas, timbal, bajo tumbao y montuno de piano; golpe en cada cambio de zona, whoosh en los cortes, riser antes de la gran noticia. Debajo, ambiente de público sintetizado (`crowd.py`, ruido rosa filtrado con oleadas en 0 · 13,1 · 36,9 · 47,3 · 51,5 s) a −27 dBFS. Mezcla con limitador a −1 dBFS. Sin voz: el guion de locución va en `../guion_tarifas_zonas.md` con los números en palabras para ElevenLabs; los subtítulos del reel siguen ese guion.
 
 ## Fidelidad
-- v1: pendiente de revisión.
+- v1 (16 dic 2026): reel completo 56,8 s renderizado. Revisión de fidelidad con subagente pendiente: Manuel pidió evaluar primero la pasada de IA de Higgsfield (ver ../plan_higgsfield.md).
