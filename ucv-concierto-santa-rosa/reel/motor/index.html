@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Reel tarifas · Gilberto Santa Rosa · Universitario</title>
+<style>
+@font-face{font-family:'IT';src:url(fonts/inter-tight-latin-800-italic.woff2) format('woff2');font-weight:800;font-style:italic}
+@font-face{font-family:'IT';src:url(fonts/inter-tight-latin-900-italic.woff2) format('woff2');font-weight:900;font-style:italic}
+@font-face{font-family:'IT';src:url(fonts/inter-tight-latin-800-normal.woff2) format('woff2');font-weight:800;font-style:normal}
+@font-face{font-family:'IT';src:url(fonts/inter-tight-latin-700-normal.woff2) format('woff2');font-weight:700;font-style:normal}
+@font-face{font-family:'IT';src:url(fonts/inter-tight-latin-700-italic.woff2) format('woff2');font-weight:700;font-style:italic}
+@font-face{font-family:'IT';src:url(fonts/inter-tight-latin-500-normal.woff2) format('woff2');font-weight:500;font-style:normal}
+@font-face{font-family:'IN';src:url(fonts/inter-latin-400-normal.woff2) format('woff2');font-weight:400}
+@font-face{font-family:'IN';src:url(fonts/inter-latin-600-normal.woff2) format('woff2');font-weight:600}
+@font-face{font-family:'IN';src:url(fonts/inter-latin-700-normal.woff2) format('woff2');font-weight:700}
+html,body{margin:0;background:#000}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:#050505;font-family:'IT',sans-serif;color:#fff}
+.L{position:absolute;left:0;top:0;width:1080px;height:1920px}
+#bgwrap{overflow:hidden}
+#bg,#hero{position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover;transform-origin:50% 55%;will-change:transform}
+#bg{filter:contrast(1.42) saturate(1.3) brightness(.9)}
+#sky{background:linear-gradient(180deg,rgba(2,2,12,.92) 0%,rgba(2,2,12,.55) 26%,rgba(0,0,0,0) 52%)}
+#tint{background:radial-gradient(ellipse at 50% 38%,rgba(255,170,60,.16),rgba(60,20,120,.18) 55%,rgba(0,0,0,.45) 100%);mix-blend-mode:overlay}
+.beam{position:absolute;left:0;top:0;width:220px;height:1700px;transform-origin:50% 0;background:linear-gradient(180deg,rgba(255,225,140,.75) 0%,rgba(255,200,90,.28) 45%,rgba(255,200,90,0) 85%);mix-blend-mode:screen;filter:blur(22px);will-change:transform,opacity}
+#vig{background:radial-gradient(ellipse at 50% 50%,rgba(0,0,0,0) 48%,rgba(0,0,0,.72) 100%)}
+#bot{background:linear-gradient(180deg,rgba(0,0,0,0) 60%,rgba(0,0,0,.55) 100%)}
+#grain{opacity:.09;mix-blend-mode:overlay;background-repeat:repeat}
+#flash{background:#fff;opacity:0}
+canvas.L{pointer-events:none}
+.ui{position:absolute;left:0;top:0;width:1080px;height:1920px;display:none}
+.ui.on{display:block}
+.chip{display:inline-block;padding:14px 30px 12px;font-weight:800;font-style:italic;text-transform:uppercase;font-size:44px;letter-spacing:-.01em;line-height:1;transform:skew(-9deg);white-space:nowrap}
+.chip>span{display:inline-block;transform:skew(9deg)}
+.chip.k{background:#0a0a0a;color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.chip.y{background:#F2C200;color:#0a0a0a}
+.chip .ar{color:#F2C200;margin:0 14px}
+.chip.k .ar{color:#F2C200}.chip.y .ar{color:#0a0a0a}
+.big{font-weight:800;font-style:italic;text-transform:uppercase;line-height:.9;letter-spacing:-.025em;white-space:nowrap;text-shadow:0 12px 40px rgba(0,0,0,.6)}
+.y{color:#F2C200}
+.small{font-family:'IT';font-weight:700;font-style:italic;text-transform:uppercase;font-size:38px;letter-spacing:.02em;text-shadow:0 4px 18px rgba(0,0,0,.7)}
+.cap{position:absolute;left:80px;right:80px;top:1480px;text-align:center;font-family:'IT';font-weight:700;font-style:normal;text-transform:uppercase;font-size:46px;letter-spacing:.01em;line-height:1.12;text-shadow:0 4px 22px rgba(0,0,0,.85)}
+.cap b{color:#F2C200;font-weight:700}
+.card{position:absolute;background:rgba(5,5,5,.86);border:2px solid #F2C200;padding:30px 38px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.card h4{margin:0 0 12px;font-family:'IT';font-weight:700;font-style:italic;font-size:26px;letter-spacing:.14em;color:#F2C200;text-transform:uppercase}
+.card .d{font-family:'IT';font-weight:800;font-style:italic;font-size:56px;text-transform:uppercase;line-height:1;letter-spacing:-.01em}
+.card .s{font-family:'IN';font-weight:400;font-size:30px;line-height:1.3;margin-top:12px;color:#e8e8e8}
+.card .s b{color:#F2C200;font-weight:700}
+.tl{position:absolute;left:0;right:0;top:150px;text-align:center;font-family:'IT';font-weight:500;font-size:28px;letter-spacing:.3em;text-transform:uppercase;color:#f5f5f5;opacity:.9}
+.tl i{font-style:normal;color:#F2C200;margin:0 22px}
+.ab{position:absolute;will-change:transform,opacity}
+#pct{position:absolute;left:60px;top:1800px;font-family:'IN';font-size:22px;color:rgba(255,255,255,.55);letter-spacing:.08em}
+.under{height:10px;background:#E0202A;transform-origin:0 50%;margin-top:14px}
+.ph{border:3px dashed #F2C200;color:#F2C200;font-family:'IT';font-weight:800;font-style:italic;text-transform:uppercase}
+</style></head><body>
+<div id="stage">
+ <div id="bgwrap" class="L"><img id="bg" src="../renders/noche_pov_palco.png"><img id="hero" style="display:none"></div>
+ <div id="sky" class="L"></div>
+ <div id="beams" class="L"><div class="beam" id="b0"></div><div class="beam" id="b1"></div><div class="beam" id="b2"></div><div class="beam" id="b3"></div></div>
+ <canvas id="lights" class="L" width="1080" height="1920"></canvas>
+ <div id="tint" class="L"></div>
+ <div id="vig" class="L"></div><div id="bot" class="L"></div>
+ <canvas id="conf" class="L" width="1080" height="1920"></canvas>
+
+ <!-- B0 hook -->
+ <div class="ui" id="u0">
+  <div class="ab big" id="t0a" style="left:80px;top:300px;font-size:118px">YA TENEMOS LAS</div>
+  <div class="ab big" id="t0b" style="left:80px;top:408px;font-size:118px">TARIFAS</div>
+  <div class="ab big y" id="t0c" style="left:80px;top:516px;font-size:118px">OFICIALES</div>
+  <div class="ab small" id="t0d" style="left:84px;top:690px"><span class="y">GILBERTO SANTA ROSA</span> · ESTADIO UNIVERSITARIO</div>
+  <div class="ab" id="t0e" style="left:80px;top:770px"><span class="chip y"><span>MEJOR PRECIO-VALOR <span class="ar">→</span> CAMPO BACK · $30</span></span></div>
+  <div class="ab small" id="t0f" style="left:84px;top:870px;font-size:30px;color:#ddd">SÁB 18 SEP 2027 · LA MEDIA VUELTA WORLD TOUR</div>
+  <div class="cap" id="c0"><b>Ya tenemos</b> las tarifas oficiales de Gilberto Santa Rosa en el Universitario.</div>
+ </div>
+ <!-- B1 crowd -->
+ <div class="ui" id="u1">
+  <div class="ab" id="t1a" style="left:80px;top:330px"><span class="chip k"><span>¿CON QUIÉN VAS? <span class="ar">→</span> MÁNDASELO</span></span></div>
+  <div class="ab" id="t1b" style="left:80px;top:430px"><span class="chip y"><span>LA GRAN NOTICIA <span class="ar">→</span> AL FINAL</span></span></div>
+  <div class="cap" id="c1"></div>
+ </div>
+ <!-- B2 map -->
+ <div class="ui" id="u2">
+  <div class="ab" id="t2a" style="left:80px;top:330px"><span class="chip k"><span>¿CON QUIÉN VAS? <span class="ar">→</span> MÁNDASELO</span></span></div>
+  <div class="ab card" id="t2b" style="left:120px;top:470px;width:764px;padding:26px 30px">
+    <h4>Zonas y precios oficiales</h4>
+    <svg id="map" width="780" height="820" viewBox="-130 -140 260 275" style="display:block"></svg>
+    <div class="s" style="font-size:24px;color:#bbb;margin-top:6px">Mapa esquemático calcado sobre la planta 3D del estadio · precios de referencia en $ (2001online)</div>
+  </div>
+  <div class="ab card" id="t2c" style="left:120px;top:1410px;width:764px;border-color:rgba(242,194,0,.5)">
+    <div class="d" style="font-size:40px">ESTADIO UNIVERSITARIO · <span class="y">18 SEP 2027</span></div>
+    <div class="s">7 zonas oficiales medidas hasta la tarima en la escena 3D</div>
+  </div>
+ </div>
+ <!-- B3 -->
+ <div class="ui" id="u3">
+  <div class="tl" id="t3a">— <span style="letter-spacing:.3em">7 ZONAS</span> <i>·</i> <span style="letter-spacing:.3em">7 VISTAS</span> —</div>
+  <div class="ab big" id="t3b" style="left:0;right:0;top:760px;text-align:center;font-size:300px;line-height:1;color:#F2C200;text-shadow:0 0 80px rgba(242,194,0,.45)">7</div>
+  <div class="cap" id="c3"><b>Siete zonas</b>, siete vistas reales desde la escena 3D.</div>
+ </div>
+ <!-- Zone -->
+ <div class="ui" id="uz">
+  <div class="tl" id="tza">— TU LUGAR — <i>·</i> <span id="tzn">ZONA 1/7</span></div>
+  <div class="ab" id="tzb" style="left:80px;top:320px;font-family:'IT';font-weight:800;font-style:italic;font-size:54px;color:#F2C200">/01</div>
+  <div class="ab big" id="tzc" style="left:80px;top:380px;font-size:150px;max-width:940px">BOX PREMIUM</div>
+  <div class="ab" id="tzd" style="left:84px;top:540px;width:420px" ><div class="under"></div></div>
+  <div class="ab big y" id="tze" style="left:80px;top:590px;font-size:136px">$535</div>
+  <div class="ab" id="tzw" style="left:560px;top:290px"><span class="chip y" style="font-size:40px"><span>LA GANADORA</span></span></div>
+  <div class="ab card" id="tzf" style="left:80px;top:1120px;width:860px">
+    <h4>Así se vería desde aquí</h4>
+    <div class="d" id="tzg">≈10 m de la tarima</div>
+    <div class="s" id="tzh">El artista (1,70 m) se vería de <b>≈10,5 cm</b> con el brazo estirado</div>
+  </div>
+  <div class="cap" id="cz"></div>
+ </div>
+ <!-- B5 comparison -->
+ <div class="ui" id="u5">
+  <div class="ab" id="t5a" style="left:80px;top:300px"><span class="chip k"><span>PALCO · $242 · ≈105 m</span></span></div>
+  <div class="ab" id="t5b" style="left:80px;top:400px"><span class="chip y"><span>CAMPO BACK E1 · $30 · ≈76 m</span></span></div>
+  <div class="ab card" id="t5c" style="left:80px;top:620px;width:900px;background:#F2C200;border:none;color:#0a0a0a">
+    <div class="d" style="font-size:88px;color:#0a0a0a">≈29 m más cerca</div>
+    <div class="d" id="t5d" style="font-size:88px;color:#0a0a0a;margin-top:10px">y $212 menos</div>
+    <div class="s" style="color:#222;font-size:26px">Campo Back E1 frente a Palco · medido en la escena 3D</div>
+  </div>
+  <div id="pct">RECREACIÓN 3D · ILUSTRATIVA</div>
+  <div class="cap" id="c5"><b>Campo Back</b> está veintinueve metros más cerca que Palco y cuesta <b>doscientos doce menos</b>.</div>
+ </div>
+ <!-- B6 consejo -->
+ <div class="ui" id="u6">
+  <div class="ab small y" id="t6a" style="left:84px;top:330px;font-size:34px;letter-spacing:.2em">CONSEJO · CAMPO BACK</div>
+  <div class="ab big" id="t6b" style="left:80px;top:400px;font-size:170px">LLEGA</div>
+  <div class="ab big" id="t6c" style="left:80px;top:552px;font-size:170px">TEMPRANO</div>
+  <div class="ab" id="t6d" style="left:84px;top:730px;width:600px;height:6px;background:#F2C200;transform-origin:0 50%"></div>
+  <div class="ab small" id="t6e" style="left:84px;top:760px;font-size:34px;letter-spacing:.06em">LA 1.ª FILA ES DE QUIEN LLEGUE PRIMERO</div>
+  <div class="cap" id="c6">Consejo: en <b>Campo Back</b> la primera fila es de quien llegue primero.</div>
+ </div>
+ <!-- B7 gran noticia -->
+ <div class="ui" id="u7">
+  <div class="ab" id="t7a" style="left:0;right:0;top:330px;text-align:center"><span class="chip k"><span>LA GRAN NOTICIA</span></span></div>
+  <div class="ab" id="t7b" style="left:100px;right:100px;top:450px;background:#F2C200;color:#0a0a0a;padding:34px 30px;text-align:center;transform:skew(-4deg)">
+    <div class="big" style="font-size:88px;text-shadow:none;transform:skew(4deg);white-space:normal;line-height:.95" id="t7bt">¡AQUÍ VA LA GRAN NOTICIA!</div>
+    <div class="big" style="font-size:64px;text-shadow:none;margin-top:14px;transform:skew(4deg)" id="t7bs">(TEXTO POR CONFIRMAR)</div>
+  </div>
+  <div class="cap" id="c7"><b>La gran noticia…</b> pendiente de confirmar con la producción.</div>
+ </div>
+ <!-- B8 CTA -->
+ <div class="ui" id="u8">
+  <div class="ab big" id="t8a" style="left:0;right:0;top:700px;text-align:center;font-size:120px">¿CON QUIÉN VAS?</div>
+  <div class="ab big" id="t8b" style="left:0;right:0;top:820px;text-align:center;font-size:120px">MÁNDASELO</div>
+  <div class="ab small" id="t8c" style="left:0;right:0;top:960px;text-align:center;font-size:32px;color:#ddd;letter-spacing:.08em">18 DE SEPTIEMBRE DE 2027 · ESTADIO UNIVERSITARIO</div>
+ </div>
+ <!-- B9 marca -->
+ <div class="ui" id="u9">
+  <div class="ab" id="t9a" style="left:60px;top:560px;width:960px;background:rgba(8,8,8,.9);border:3px solid #F2C200;padding:46px 30px;text-align:center;box-shadow:0 0 120px rgba(242,194,0,.25)">
+    <div class="big" style="font-size:112px">DISPONIBLE</div>
+    <div class="big" style="font-size:80px;margin-top:8px">PARA TU MARCA</div>
+    <div class="small" style="font-size:30px;margin-top:22px;color:#ddd;letter-spacing:.14em">ESTADIO UNIVERSITARIO · 18 SEP 2027</div>
+    <div style="margin-top:40px"><span class="chip y" style="font-size:40px"><span>COLOCA TU MARCA EN NUESTROS VIDEOS</span></span></div>
+  </div>
+ </div>
+ <!-- B10 logo -->
+ <div class="ui" id="u10">
+  <div class="ab" id="t10a" style="left:140px;top:560px;width:800px;height:560px;display:flex;align-items:center;justify-content:center;background:#F2C200;box-shadow:0 30px 80px rgba(0,0,0,.6)">
+    <div class="ph" style="padding:40px 60px;border-color:#0a0a0a;color:#0a0a0a;font-size:72px;text-align:center;line-height:1">TU LOGO<br>AQUÍ</div>
+  </div>
+  <div class="ab small" id="t10b" style="left:0;right:0;top:1180px;text-align:center;font-size:34px;letter-spacing:.14em"><span class="y">GILBERTO SANTA ROSA</span> · ESTADIO UNIVERSITARIO</div>
+  <div class="ab small" id="t10c" style="left:0;right:0;top:1240px;text-align:center;font-size:30px;color:#ccc;letter-spacing:.2em">SÁBADO 18 · 09 · 2027</div>
+ </div>
+
+ <div id="grain" class="L"></div>
+ <div id="flash" class="L"></div>
+</div>
+<script>
+// ---------- datos (nunca inventados: 2001online + escena 3D) ----------
+const ZONES = [
+ {n:1,name:'BOX PREMIUM',price:'$535',bg:'box_premium',d:10,cm:'10,5',cap:'<b>Box Premium</b>, quinientos treinta y cinco. A diez metros, le ves la cara.',rng:'4–26 m'},
+ {n:2,name:'VIP BOX',price:'$400',bg:'vip',d:24,cm:'4,3',cap:'<b>VIP Box</b>, cuatrocientos. Veinticuatro metros, mesa y silla.',rng:'17–40 m'},
+ {n:3,name:'PALCO',price:'$242',bg:'palco',d:105,cm:'1,0',cap:'<b>Palco</b>, doscientos cuarenta y dos. Techado y de frente, a ciento cinco metros.',rng:'85–131 m'},
+ {n:4,name:'CAMPO FRONT',price:'$160',bg:'campo_front',d:44,cm:'2,3',cap:'<b>Campo Front</b>, ciento sesenta. De pie, a cuarenta y cuatro metros.',rng:'31–69 m'},
+ {n:5,name:'ZONA 2',price:'$68',bg:'zona2',d:87,cm:'1,2',cap:'<b>Gradas Zona dos</b>, sesenta y ocho. De lado, pero sentado.',rng:'32–171 m'},
+ {n:6,name:'ZONA 3',price:'$45',bg:'zona3',d:75,cm:'1,4',cap:'<b>Zona tres</b>, cuarenta y cinco. Arriba, pero ves todo el montaje.',rng:'47–148 m'},
+ {n:7,name:'CAMPO BACK',price:'$30',sub:'E1 $30 · E2 $55',bg:'campo_back',d:76,cm:'1,3',cap:'<b>Campo Back</b>, treinta en E1. Setenta y seis metros, detrás de la consola.',rng:'57–98 m',win:true},
+];
+const Z0 = 13.1, ZD = 3.4;
+const CUTS = [0,4.4,8.6,11.3,13.1,16.5,19.9,23.3,26.7,30.1,33.5,36.9,43.7,47.3,51.5,53.8,55.0,56.8];
+const HERO_N = 132; // cuadros del plano héroe a 30 fps (4,4 s)
+// ---------- utilidades ----------
+const $ = id => document.getElementById(id);
+const clamp = (x,a,b)=>Math.max(a,Math.min(b,x));
+const eo = x => 1-Math.pow(1-x,3);          // ease out cubic
+const eio = x => x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const back = x => { const c=1.70158, c3=c+1; return 1+c3*Math.pow(x-1,3)+c*Math.pow(x-1,2); };
+const A = (t,t0,d,e=eo)=> e(clamp((t-t0)/d,0,1));
+function slide(el,t,t0,dir='l',d=.42){ const k=A(t,t0,d,back); const dx=dir==='l'?-220:dir==='r'?220:0; const dy=dir==='u'?160:dir==='d'?-160:0; el.style.opacity=clamp((t-t0)/.12,0,1); el.style.transform=`translate(${(1-k)*dx}px,${(1-k)*dy}px)`; }
+function pop(el,t,t0,d=.38){ const k=A(t,t0,d,back); el.style.opacity=clamp((t-t0)/.1,0,1); el.style.transform=`scale(${.6+.4*k})`; }
+function fade(el,t,t0,d=.3){ el.style.opacity=A(t,t0,d); el.style.transform='none'; }
+function grow(el,t,t0,d=.4){ el.style.opacity=t>=t0?1:0; el.style.transform=`scaleX(${A(t,t0,d)})`; }
+function hide(el){ el.style.opacity=0; }
+function fmt(n){ return String(n).padStart(2,'0'); }
+// ruido para grano
+(function(){ const c=document.createElement('canvas'); c.width=c.height=320; const x=c.getContext('2d'); const im=x.createImageData(320,320); for(let i=0;i<im.data.length;i+=4){ const v=Math.random()*255; im.data[i]=im.data[i+1]=im.data[i+2]=v; im.data[i+3]=255;} x.putImageData(im,0,0); $('grain').style.backgroundImage=`url(${c.toDataURL()})`; })();
+// luces de celulares (posiciones fijas por semilla)
+let seed=12345; const rnd=()=>{ seed=(seed*1664525+1013904223)%4294967296; return seed/4294967296; };
+const LIGHTS=[]; for(let i=0;i<260;i++){ const y=0.5+0.5*Math.pow(rnd(),0.7); LIGHTS.push({x:rnd(),y:y,ph:rnd()*6.283,sp:0.25+rnd()*0.6,sz:3+rnd()*6*y,on:rnd()}); }
+function drawLights(t,amount,yTop=0.47){ const c=$('lights'); const g=c.getContext('2d'); g.clearRect(0,0,1080,1920); if(amount<=0) return; for(const L of LIGHTS){ if(L.on>amount) continue; const yy=(yTop+(1-yTop)*L.y); const b=0.45+0.55*Math.max(0,Math.sin(t*L.sp*6.283+L.ph)); const r=L.sz*1.5; const x=L.x*1080, y=yy*1920; const gr=g.createRadialGradient(x,y,0,x,y,r*4); gr.addColorStop(0,`rgba(255,250,230,${0.95*b})`); gr.addColorStop(0.25,`rgba(255,235,180,${0.35*b})`); gr.addColorStop(1,'rgba(255,220,150,0)'); g.fillStyle=gr; g.beginPath(); g.arc(x,y,r*4,0,6.283); g.fill(); } }
+// haces de luz desde la tarima (pivote arriba-centro)
+function beams(t,amount,px=540,py=520){ for(let i=0;i<4;i++){ const b=$('b'+i); if(amount<=0){ b.style.opacity=0; continue; } const ang=(i-1.5)*26+Math.sin(t*0.9+i*1.7)*14+Math.sin(t*0.37+i)*6; b.style.opacity=amount*0.8*(0.55+0.45*Math.sin(t*2.1+i*2.2)); b.style.transform=`translate(${px-110}px,${py}px) rotate(${ang}deg)`; } }
+// confeti
+let CONF=null; function confetti(t,t0){ const c=$('conf'); const g=c.getContext('2d'); g.clearRect(0,0,1080,1920); if(t<t0||t>t0+4.2) return; if(!CONF){ let s=777; const r=()=>{ s=(s*1664525+1013904223)%4294967296; return s/4294967296; }; CONF=[]; for(let i=0;i<420;i++) CONF.push({x:r()*1080,vy:600+r()*900,vx:(r()-.5)*260,rot:r()*6.283,w:10+r()*14,h:18+r()*26,col:r()<.6?'#F2C200':(r()<.5?'#fff':'#E0202A'),d:r()*.9}); }
+ const dt=t-t0; for(const p of CONF){ const tt=dt-p.d; if(tt<0) continue; const x=p.x+p.vx*tt+Math.sin(tt*3+p.rot)*40, y=-60+p.vy*tt+300*tt*tt; if(y>1980) continue; g.save(); g.translate(x,y); g.rotate(p.rot+tt*4); g.fillStyle=p.col; g.globalAlpha=clamp(1-(tt-2.8)/1.2,0,1); g.fillRect(-p.w/2,-p.h/2,p.w,p.h); g.restore(); } }
+// mapa SVG (planta: +Y hacia el jardín central, tarima arriba)
+(function(){ const S=$('map'); const sx=1, sy=-1; const P=(x,y)=>`${x*sx},${y*sy}`;
+ const rect=(x0,x1,y0,y1,col,label,price,rx=4)=>`<rect x="${x0}" y="${-y1}" width="${x1-x0}" height="${y1-y0}" rx="${rx}" fill="${col}" stroke="#111" stroke-width="1.2"/>`+(label?`<text x="${(x0+x1)/2}" y="${-(y0+y1)/2+2.5}" text-anchor="middle" font-family="IT" font-weight="800" font-style="italic" font-size="7" fill="#111">${label} · ${price}</text>`:'');
+ let s='';
+ // grada exterior (zona 3, anillo) y zona 2 (anillo interior), como arcos
+ s+=`<path d="M -118 -8 A 118 118 0 0 1 118 -8 L 118 70 A 150 150 0 0 1 -118 70 Z" fill="#8E5BD6" stroke="#111" stroke-width="1.2"/>`;
+ s+=`<path d="M -98 -6 A 98 98 0 0 1 98 -6 L 98 62 A 125 125 0 0 1 -98 62 Z" fill="#2BB3A3" stroke="#111" stroke-width="1.2"/>`;
+ // palco detrás del home (techado)
+ s+=`<path d="M -40 34 A 46 46 0 0 1 40 34 L 40 60 A 70 70 0 0 1 -40 60 Z" fill="#3C7BE0" stroke="#111" stroke-width="1.2"/>`;
+ // campo
+ s+=`<path d="M -78 -2 A 80 80 0 0 1 78 -2 L 0 48 Z" fill="#1E6B2E" opacity=".9"/>`;
+ s+=rect(-34,34,3,35,'#4CC24A','CAMPO BACK','$30 (E2 $55)',3);
+ s+=rect(-34,34,36,61,'#F2C200','CAMPO FRONT','$160',3);
+ s+=rect(-26,26,62,75,'#FF8A1F','VIP BOX','$400',3);
+ s+=rect(-20,20,76,88.5,'#E8365C','BOX PREMIUM','$535',3);
+ s+=`<rect x="-12" y="-108" width="24" height="16" fill="#111" stroke="#F2C200" stroke-width="1.5"/><text x="0" y="-97" text-anchor="middle" font-family="IT" font-weight="800" font-style="italic" font-size="9" fill="#F2C200">TARIMA</text>`;
+  s+=`<text x="-112" y="-70" text-anchor="middle" font-family="IT" font-weight="800" font-style="italic" font-size="8" fill="#fff" transform="rotate(-62 -112 -70)">ZONA 3 · $45</text>`;
+ s+=`<text x="112" y="-70" text-anchor="middle" font-family="IT" font-weight="800" font-style="italic" font-size="8" fill="#fff" transform="rotate(62 112 -70)">ZONA 3 · $45</text>`;
+ s+=`<text x="-82" y="30" text-anchor="middle" font-family="IT" font-weight="800" font-style="italic" font-size="8" fill="#111" transform="rotate(-62 -82 30)">ZONA 2 · $68</text><text x="82" y="30" text-anchor="middle" font-family="IT" font-weight="800" font-style="italic" font-size="8" fill="#111" transform="rotate(62 82 30)">ZONA 2 · $68</text>`;
+ s+=`<text x="0" y="50" text-anchor="middle" font-family="IT" font-weight="800" font-style="italic" font-size="8" fill="#fff">PALCO · $242</text>`;
+ S.innerHTML=s; })();
+// ---------- fondo ----------
+const bgEl=$('bg'), heroEl=$('hero');
+function setBg(name,t,t0,zoomFrom=1.06,zoomTo=1.16,panX=0,panY=0,blur=0,drift=1){ const src=`../renders/noche_pov_${name}.png`; if(bgEl.getAttribute('src')!==src) bgEl.setAttribute('src',src); bgEl.style.display='block'; heroEl.style.display='none';
+ const k=clamp((t-t0)/6,0,1); const z=zoomFrom+(zoomTo-zoomFrom)*k; const hx=drift*(Math.sin(t*1.3)*6+Math.sin(t*2.9)*3), hy=drift*(Math.cos(t*1.1)*5+Math.sin(t*3.7)*2);
+ const punch=1+0.06*(1-A(t,t0,.35)); bgEl.style.transform=`translate(${panX*k+hx}px,${panY*k+hy}px) scale(${z*punch})`; bgEl.style.filter=`contrast(1.42) saturate(1.3) brightness(.9)${blur?` blur(${blur}px)`:''}`; }
+function setHero(t){ const i=clamp(Math.floor(t*30)+1,1,HERO_N); heroEl.setAttribute('src',`hero/f${String(i).padStart(4,'0')}.jpg`); heroEl.style.display='block'; bgEl.style.display='none'; const sh=Math.sin(t*1.7)*3; heroEl.style.transform=`translate(${sh}px,0) scale(1.02)`; heroEl.style.filter='contrast(1.25) saturate(1.25)'; }
+function ui(id){ document.querySelectorAll('.ui').forEach(u=>u.classList.toggle('on',u.id===id)); }
+function flashAt(t){ let f=0; for(const c of CUTS){ if(c===0) continue; const d=t-c; if(d>=0&&d<0.14) f=Math.max(f,(1-d/0.14)*0.75); } $('flash').style.opacity=f; $('flash').style.background=(t>=47.3&&t<47.5)?'#F2C200':'#fff'; }
+// ---------- seek ----------
+window.seek=function(t){
+ $('grain').style.backgroundPosition=`${Math.floor(Math.random()*320)}px ${Math.floor(Math.random()*320)}px`;
+ flashAt(t); confetti(t,47.32);
+ $('sky').style.opacity=1; $('tint').style.opacity=1;
+ if(t<4.4){ // B0 héroe
+  setHero(t); ui('u0'); const night=A(t,2.2,1.6); beams(t,night*0.55,540,640); drawLights(t,night*0.7,0.5); $('sky').style.opacity=0.5+0.5*night;
+  slide($('t0a'),t,.55,'l'); slide($('t0b'),t,.68,'l'); slide($('t0c'),t,.81,'l'); fade($('t0d'),t,1.25); slide($('t0e'),t,2.3,'l'); fade($('t0f'),t,2.8); fade($('c0'),t,.5);
+ } else if(t<8.6){ // B1 público
+  setBg('campo_back',t,4.4,1.1,1.22,0,-30); ui('u1'); beams(t,.9,540,560); drawLights(t,1,.45);
+  slide($('t1a'),t,4.85,'l'); slide($('t1b'),t,5.55,'l'); const c=$('c1'); c.innerHTML = t<6.7?'Si ya sabes <b>con quién vas</b>, mándaselo.':'La <b>gran noticia</b> te la dejo al final.'; fade(c,t,t<6.7?4.6:6.75);
+ } else if(t<11.3){ // B2 mapa
+  setBg('palco',t,8.6,1.2,1.26,0,0,6,0.4); ui('u2'); beams(t,.35,540,520); drawLights(t,0); $('sky').style.opacity=.9;
+  slide($('t2a'),t,8.6,'l'); pop($('t2b'),t,8.75); slide($('t2c'),t,9.4,'u');
+ } else if(t<13.1){ // B3 7 zonas
+  setBg('palco',t,11.3,1.08,1.2,0,-20); ui('u3'); beams(t,.8,540,560); drawLights(t,.6,.5);
+  fade($('t3a'),t,11.45); pop($('t3b'),t,11.55,.5); $('t3b').style.opacity=$('t3b').style.opacity*(0.85+0.15*Math.sin(t*9)); fade($('c3'),t,11.6);
+ } else if(t<36.9){ // zonas
+  const i=clamp(Math.floor((t-Z0)/ZD),0,6); const z=ZONES[i]; const t0=Z0+i*ZD;
+  setBg(z.bg,t,t0,1.05+0.02*i,1.17,(i%2?40:-40),-25); ui('uz'); beams(t,.85,540,580); drawLights(t,z.bg.startsWith('campo')?1:0.55,.46);
+  $('tzn').textContent=`ZONA ${i+1}/7`; fade($('tza'),t,t0+.1); $('tzb').textContent='/'+fmt(i+1); slide($('tzb'),t,t0+.15,'l');
+  $('tzc').textContent=z.name; slide($('tzc'),t,t0+.22,'l'); $('tzc').style.fontSize=z.name.length>9?'122px':'150px';
+  grow($('tzd').firstElementChild,t,t0+.5); $('tze').innerHTML=z.price+(z.sub?`<span style="display:block;font-size:40px;color:#fff;margin-top:8px;letter-spacing:0">${z.sub}</span>`:''); slide($('tze'),t,t0+.45,'l');
+  $('tzw').style.display=z.win?'block':'none'; if(z.win){ pop($('tzw'),t,t0+1.0); $('tzw').style.transform+=` rotate(-6deg) scale(${1+0.04*Math.sin(t*8)})`; }
+  $('tzg').textContent=`≈${z.d} m de la tarima`; $('tzh').innerHTML=`El artista (1,70 m) se vería de <b>≈${z.cm} cm</b> con el brazo estirado · zona de ${z.rng}`; slide($('tzf'),t,t0+.75,'u');
+  $('cz').innerHTML=z.cap; fade($('cz'),t,t0+.3);
+ } else if(t<43.7){ // comparación
+  setBg('vip',t,36.9,1.08,1.2,30,-20); ui('u5'); beams(t,.8,540,560); drawLights(t,.8,.47);
+  slide($('t5a'),t,37.2,'l'); slide($('t5b'),t,38.0,'l'); pop($('t5c'),t,39.1,.5); $('t5d').style.opacity=A(t,40.2,.3); fade($('c5'),t,37.3);
+ } else if(t<47.3){ // consejo
+  setBg('zona2',t,43.7,1.06,1.18,-30,-30); ui('u6'); beams(t,.7,560,560); drawLights(t,.9,.5);
+  fade($('t6a'),t,43.85); slide($('t6b'),t,44.0,'l'); slide($('t6c'),t,44.15,'l'); grow($('t6d'),t,44.5); fade($('t6e'),t,44.7); fade($('c6'),t,44.0);
+ } else if(t<51.5){ // gran noticia
+  setBg('zona3',t,47.3,1.1,1.24,0,-40); ui('u7'); beams(t,1,540,520); drawLights(t,1,.5);
+  pop($('t7a'),t,47.35); pop($('t7b'),t,47.55,.5); $('t7b').style.transform+=` scale(${1+0.02*Math.sin(t*6)})`; fade($('c7'),t,47.6);
+ } else if(t<53.8){ // CTA
+  setBg('campo_back',t,51.5,1.3,1.42,0,-60); ui('u8'); beams(t,.9,540,560); drawLights(t,1,.45);
+  slide($('t8a'),t,51.6,'u'); slide($('t8b'),t,51.75,'u'); fade($('t8c'),t,52.2);
+ } else if(t<55.0){ // marca
+  setBg('box_premium',t,53.8,1.0,1.06,0,0,0,0.3); ui('u9'); beams(t,.6,540,520); drawLights(t,0);
+  pop($('t9a'),t,53.85,.45);
+ } else { // logo
+  bgEl.style.display='none'; heroEl.style.display='none'; ui('u10'); beams(t,.75,540,0); drawLights(t,0); $('sky').style.opacity=0;
+  pop($('t10a'),t,55.05,.5); fade($('t10b'),t,55.5); fade($('t10c'),t,55.7);
+ }
+};
+window.ready = document.fonts.ready.then(()=>true);
+</script>
+</body></html>
