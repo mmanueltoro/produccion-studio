@@ -48,5 +48,13 @@ Cámaras: `CAM_dron` (punto de vista del dron) y `CAM_dron_chase` (sigue al dron
 Video renderizado en Blender: `video/vuelo_dron_chase.mp4` (cámara que sigue al dron, 960×540, 24 fps, 300 frames, revisión 14 con el entorno real y el pase de realismo; EEVEE rápido sin sombras, etiquetas de medidas ocultas). Se renderizó en 8 tramos por el límite de 5 min por operación y se unió con ffmpeg.
 Cámaras aéreas de contexto: `CAM_aerea_300` (sur, 330 m de altura) y `CAM_aerea_300_NE` (noreste, 300 m). Otras: `CAM_aerea`, `CAM_FOH`, `CAM_palco`, `CAM_zona3_LF`, `CAM_tarima`.
 
+## Reel de tarifas por zona (revisión 28, 16 dic 2026)
+Formato pedido por Manuel a partir de un reel de referencia (Rawayana · Monumental): recreación 3D nocturna vertical 9:16, mapa de zonas y punto de vista por zona con precio, distancia a la tarima y tamaño aparente del artista.
+- Guion completo y tabla de distancias: `reel/guion_tarifas_zonas.md`.
+- Cámaras `CAM_pov_*` (colección `CAM_reel`, 24 mm, 1080×1920, apuntan al centro de la tarima): `CAM_pov_box_premium` (0, 82, 1.75), `CAM_pov_vip` (0, 68, 1.75), `CAM_pov_campo_front` (−24, 40, 1.75), `CAM_pov_campo_back` (−14, 20, 1.75), `CAM_pov_zona2` (−70, 30, 9.8 sobre la fila de butacas), `CAM_pov_zona3` (−80, 20, 16), `CAM_pov_palco` (0, −20, 7).
+- Look nocturno (sólo en los renders, no guardado en la escena): mundo azul oscuro con volumen (niebla 0.005), luces de escena apagadas, 5 haces del truss, 2 haces al cielo, 2 baños cálidos sobre la tarima, 6 torres del estadio, pantallas LED emisivas, AgX contraste medio-alto.
+- Renders 1080×1920: `reel/renders/noche_pov_*.png`. Tiempo por vista 50–170 s en EEVEE (2 CPU); las vistas elevadas (Palco, Zona 2, Zona 3) se ven mejor que las de nivel de ojo porque el público son cápsulas low-poly.
+
 ## Pendiente de confirmar con Manuel
 Posición real de la tarima, tarifas oficiales por zona, número de filas de cada tribuna y dimensiones exactas del entorno (la distribución sigue la foto satelital, pero las medidas son estimadas).
+Significado de "E1/E2" en las tarifas (probablemente etapas de venta, no zonas izquierda/derecha), marca del reel y "la gran noticia" del cierre.

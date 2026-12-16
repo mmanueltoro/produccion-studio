@@ -47,8 +47,8 @@ Comparaciones que sirven de gancho:
 
 ## Tomas que hay que renderizar (cámaras a crear en la escena)
 - CAM_reel_aerea_noche: aérea cayendo (keyframes 1–90).
-- CAM_pov_box_premium (0, 82, 1,75) · CAM_pov_vip (0, 68, 1,75) · CAM_pov_campo_front (−14, 44, 1,75) · CAM_pov_campo_back (0, 20, 1,75)
-- CAM_pov_zona2 (−70, 30, 6) · CAM_pov_zona3 (−80, 20, 16) · CAM_pov_palco (0, −20, 7)
+- CAM_pov_box_premium (0, 82, 1,75) · CAM_pov_vip (0, 68, 1,75) · CAM_pov_campo_front (−24, 40, 1.75) · CAM_pov_campo_back (−14, 20, 1.75)
+- CAM_pov_zona2 (−70, 30, 9.8) · CAM_pov_zona3 (−80, 20, 16) · CAM_pov_palco (0, −20, 7)
 - Todas apuntan a (0, 98, 7); lente 24 mm; 1080×1920.
 
 ## Pendiente de confirmar con Manuel
